@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Bunzee</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Dependencies from burger website -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#474646",
+                        "primary-container": "#ff535b",
+                        "on-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#271900",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#ffba27",
+                        "on-primary-fixed": "#410007",
+                        "on-background": "#e2e2e2",
+                        "on-secondary": "#422c00",
+                        "outline": "#ab8987",
+                        "surface-tint": "#ffb3b1",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "on-surface-variant": "#e4bebc",
+                        "secondary-fixed": "#ffdea9",
+                        "tertiary-container": "#929090",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-tertiary": "#313030",
+                        "surface-bright": "#37393a",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#fbb400",
+                        "surface-container-high": "#282a2b",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#121414",
+                        "error-container": "#93000a",
+                        "primary": "#ffb3b1",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary-container": "#694900",
+                        "on-tertiary-container": "#2a2a29",
+                        "inverse-primary": "#bb152c",
+                        "surface-container": "#1e2020",
+                        "background": "#121414",
+                        "on-primary": "#680011",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline-variant": "#5b403f",
+                        "surface": "#121414",
+                        "surface-variant": "#333535",
+                        "on-primary-container": "#5b000e",
+                        "secondary": "#ffd795",
+                        "inverse-on-surface": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat", "sans-serif"],
+                        "label-bold": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Montserrat", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg": ["Montserrat", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-md": ["Montserrat", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-glow-primary {
+            text-shadow: 0 0 20px rgba(255, 83, 91, 0.5);
+        }
+
+        .btn-glow-primary:hover {
+            box-shadow: 0 0 30px rgba(255, 83, 91, 0.4);
+        }
+
+        .image-bleed-right {
+            mask-image: linear-gradient(to right, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+        }
+
+        body {
+            background-color: #050505;
+        }
+
+        .contact-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255, 83, 91, 0.15) 0%, transparent 70%);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/10 py-2 transition-all duration-500"
+        id="main-nav">
+        <div class="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto">
+            <a href="index.html" class="font-display-lg text-headline-md font-black tracking-tighter text-primary-container">Bunzee</a>
+            <div class="hidden md:flex items-center space-x-lg">
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="index.html">Home</a>
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="index.html#about">Why Us</a>
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="index.html#menu">Menu</a>
+                <a class="text-white hover:text-primary-container transition-colors font-bold" href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center space-x-md">
+                <button
+                    class="text-white hover:text-primary-container transition-colors hover:scale-110 transition-transform duration-300">
+                    <span class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-xl">
+        <section class="contact-hero px-gutter">
+            <div>
+                <h1 class="font-display-lg text-display-lg text-white mb-xs scale-in">Get In Touch</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Have a question or a craving? We're here to ignite your taste buds.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-xl px-gutter max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+                <!-- Contact Form -->
+                <div class="glass-panel p-lg rounded-2xl">
+                    <h2 class="font-headline-lg text-headline-lg text-white mb-lg">Send a Message</h2>
+                    <form class="space-y-md">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                            <div>
+                                <label class="block font-label-bold text-white mb-xs">Name</label>
+                                <input type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl px-md py-sm text-white focus:outline-none focus:border-primary-container transition-colors">
+                            </div>
+                            <div>
+                                <label class="block font-label-bold text-white mb-xs">Email</label>
+                                <input type="email" placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-md py-sm text-white focus:outline-none focus:border-primary-container transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-label-bold text-white mb-xs">Subject</label>
+                            <select class="w-full bg-white/5 border border-white/10 rounded-xl px-md py-sm text-white focus:outline-none focus:border-primary-container transition-colors appearance-none">
+                                <option class="bg-background">General Inquiry</option>
+                                <option class="bg-background">Catering Request</option>
+                                <option class="bg-background">Feedback</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-label-bold text-white mb-xs">Message</label>
+                            <textarea rows="5" placeholder="Your message here..." class="w-full bg-white/5 border border-white/10 rounded-xl px-md py-sm text-white focus:outline-none focus:border-primary-container transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-container text-white font-label-bold py-sm rounded-xl btn-glow-primary hover:scale-[1.02] transition-transform">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="grid grid-cols-1 gap-md">
+                    <div class="glass-panel p-lg rounded-2xl">
+                        <div class="flex items-center space-x-md mb-md">
+                            <div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container">location_on</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-md text-white">Our Pit Stop</h3>
+                                <p class="text-on-surface-variant">123 Blaze Ave, Burger City, FL 33101</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-lg rounded-2xl">
+                        <div class="flex items-center space-x-md mb-md">
+                            <div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary-container">phone</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-md text-white">Hotline</h3>
+                                <p class="text-on-surface-variant">+1 (555) BLAZE-IT</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-lg rounded-2xl">
+                        <div class="flex items-center space-x-md mb-md">
+                            <div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container">mail</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-md text-white">Direct Feed</h3>
+                                <p class="text-on-surface-variant">hello@bunzee.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Socials -->
+                    <div class="glass-panel p-lg rounded-2xl flex justify-around">
+                        <div class="w-12 h-12 rounded-full bg-surface-variant hover:bg-primary-container transition-colors flex items-center justify-center cursor-pointer">
+                            <span class="material-symbols-outlined text-white">share</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-surface-variant hover:bg-primary-container transition-colors flex items-center justify-center cursor-pointer">
+                            <span class="material-symbols-outlined text-white">photo_camera</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-surface-variant hover:bg-primary-container transition-colors flex items-center justify-center cursor-pointer">
+                            <span class="material-symbols-outlined text-white">public</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact"
+        class="w-full py-xl bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-surface-variant">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter max-w-container-max mx-auto">
+            <div class="md:col-span-1">
+                <div class="font-display-lg text-headline-md text-primary mb-sm">Bunzee</div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md">High-Octane
+                    Flavors.<br />Unapologetically Bold.</p>
+            </div>
+            <div class="md:col-span-3 flex flex-wrap gap-x-lg gap-y-sm justify-start md:justify-end items-center">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                    href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                    href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                    href="#">Nutrition</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                    href="#">Allergens</a>
+            </div>
+            <div class="md:col-span-4 mt-lg pt-md border-t border-surface-variant flex justify-between items-center">
+                <p class="font-body-md text-body-md text-on-surface-variant">© 2024 Bunzee. Premium High-Octane
+                    Flavors.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simplified navbar effect for contact page
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (nav) {
+                if (window.scrollY > 20) {
+                    nav.classList.add('py-2', 'border-white/10');
+                } else {
+                    nav.classList.remove('py-2', 'border-white/10');
+                }
+            }
+        });
+
+        // Contact Form Handling
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = contactForm.querySelector('button');
+                const originalText = btn.innerText;
+                
+                btn.disabled = true;
+                btn.innerText = 'Sending...';
+                
+                setTimeout(() => {
+                    btn.innerText = 'Message Sent!';
+                    btn.classList.remove('bg-primary-container');
+                    btn.classList.add('bg-green-500');
+                    contactForm.reset();
+                    
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerText = originalText;
+                        btn.classList.add('bg-primary-container');
+                        btn.classList.remove('bg-green-500');
+                    }, 3000);
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunzee | Immersive Scroll Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Dependencies from burger website -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#474646",
+                        "primary-container": "#ff535b",
+                        "on-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#271900",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#ffba27",
+                        "on-primary-fixed": "#410007",
+                        "on-background": "#e2e2e2",
+                        "on-secondary": "#422c00",
+                        "outline": "#ab8987",
+                        "surface-tint": "#ffb3b1",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "on-surface-variant": "#e4bebc",
+                        "secondary-fixed": "#ffdea9",
+                        "tertiary-container": "#929090",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-tertiary": "#313030",
+                        "surface-bright": "#37393a",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#fbb400",
+                        "surface-container-high": "#282a2b",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#121414",
+                        "error-container": "#93000a",
+                        "primary": "#ffb3b1",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary-container": "#694900",
+                        "on-tertiary-container": "#2a2a29",
+                        "inverse-primary": "#bb152c",
+                        "surface-container": "#1e2020",
+                        "background": "#121414",
+                        "on-primary": "#680011",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline-variant": "#5b403f",
+                        "surface": "#121414",
+                        "surface-variant": "#333535",
+                        "on-primary-container": "#5b000e",
+                        "secondary": "#ffd795",
+                        "inverse-on-surface": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat", "sans-serif"],
+                        "label-bold": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Montserrat", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg": ["Montserrat", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-md": ["Montserrat", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-glow-primary {
+            text-shadow: 0 0 20px rgba(255, 83, 91, 0.5);
+        }
+
+        .btn-glow-primary:hover {
+            box-shadow: 0 0 30px rgba(255, 83, 91, 0.4);
+        }
+
+        .image-bleed-right {
+            mask-image: linear-gradient(to right, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-container);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+
+        .custom-cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--primary-container);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease, background 0.3s ease;
+            opacity: 0.5;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        @media (max-width: 1024px) {
+
+            .custom-cursor,
+            .custom-cursor-follower {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader-container" id="loader">
+        <div class="loader"></div>
+        <p>Initializing Experience...</p>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-follower" id="cursor-follower"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] opacity-0 pointer-events-none transition-opacity duration-500"
+        id="cart-overlay"></div>
+    <aside
+        class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container-lowest border-l border-white/10 z-[101] translate-x-full transition-transform duration-500 flex flex-col"
+        id="cart-sidebar">
+        <div class="p-lg border-b border-white/10 flex justify-between items-center">
+            <h3 class="font-headline-md text-white">Your Selection</h3>
+            <button class="text-white hover:text-primary-container transition-colors" id="close-cart">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-lg space-y-md" id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="text-center py-xl text-on-surface-variant" id="empty-cart-msg">
+                <span class="material-symbols-outlined text-4xl mb-sm">shopping_basket</span>
+                <p>Your basket is currently empty.</p>
+            </div>
+        </div>
+        <div class="p-lg border-t border-white/10 bg-surface-container-low">
+            <div class="flex justify-between items-center mb-md">
+                <span class="text-on-surface-variant font-label-bold">Total (incl. tax)</span>
+                <span class="text-white font-headline-md" id="cart-total">$0.00</span>
+            </div>
+            <button
+                class="w-full bg-primary-container text-white font-label-bold py-md rounded-xl btn-glow-primary hover:scale-[1.02] transition-transform">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-sm border-b border-white/5 transition-all duration-500"
+        id="main-nav">
+        <div class="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto">
+            <a href="index.html"
+                class="font-display-lg text-headline-md font-black tracking-tighter text-primary-container">Bunzee
+            </a>
+            <div class="hidden md:flex items-center space-x-lg">
+                <a class="text-white hover:text-primary-container transition-colors font-bold" href="#">Home</a>
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="#about">Why Us</a>
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="#menu">Menu</a>
+                <a class="text-white/70 hover:text-primary-container transition-colors" href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center space-x-md">
+                <button
+                    class="text-white hover:text-primary-container transition-colors hover:scale-110 transition-transform duration-300">
+                    <span class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-container">
+        <canvas id="hero-canvas"></canvas>
+
+        <!-- Hero Text Overlay -->
+        <div
+            class="hero-overlay fixed inset-0 flex flex-col items-center justify-center z-10 pointer-events-none text-center px-gutter">
+            <h1 class="font-display-lg text-display-lg text-white leading-none mb-sm scale-in">
+                Bunzee
+            </h1>
+            <p class="font-body-lg text-body-lg text-primary-container uppercase tracking-[0.3em] font-bold">
+                The taste of Pleasure
+            </p>
+        </div>
+
+        <section class="hero-content">
+            <!-- Content blocks removed for a clean animation experience -->
+        </section>
+    </div>
+
+    <div class="scroll-height"></div>
+
+    <!-- Integrated Sections from code.html (Excluding Navbar and Hero) -->
+    <div
+        class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-white">
+        <!-- Scroll Progress -->
+        <div class="fixed top-0 left-0 h-1 bg-primary-container z-[60] w-1/3"></div>
+
+        <!-- Why Choose Us (Bento Grid) -->
+        <section class="py-xl px-gutter bg-surface-container-low" id="about">
+            <div class="max-w-container-max mx-auto">
+                <div class="text-center mb-xl">
+                    <h2 class="font-headline-lg text-headline-lg text-white mb-sm">Why We Rule The Grill</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">It's not just fast
+                        food. It's high-performance fuel crafted with obsession.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+                    <!-- Feature 1 -->
+                    <div
+                        class="glass-panel p-lg rounded-2xl flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 group">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center mb-md group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container text-3xl"
+                                style="font-variation-settings: 'FILL' 1;">eco</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-white mb-xs">Fresh Ingredients</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Locally sourced produce and 100%
+                            pure beef, prepped daily.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div
+                        class="glass-panel p-lg rounded-2xl flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 group lg:-translate-y-4">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center mb-md group-hover:bg-secondary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary-container text-3xl"
+                                style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-white mb-xs">Fast Delivery</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">High-octane logistics ensuring your
+                            food arrives blazing hot.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div
+                        class="glass-panel p-lg rounded-2xl flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 group">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center mb-md group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container text-3xl"
+                                style="font-variation-settings: 'FILL' 1;">verified</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-white mb-xs">Hygienic Prep</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Immaculate kitchens meeting the
+                            highest safety standards.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div
+                        class="glass-panel p-lg rounded-2xl flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 group lg:-translate-y-4">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center mb-md group-hover:bg-secondary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary-container text-3xl"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-white mb-xs">Best Taste</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Award-winning flavor profiles that
+                            demand a second bite.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-xl px-gutter bg-background overflow-hidden">
+            <div class="max-w-container-max mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-xl gap-md">
+                    <h2 class="font-headline-lg text-headline-lg text-white">What The Pack Says</h2>
+                    <div class="flex space-x-sm">
+                        <div
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center cursor-pointer hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-white">arrow_back</span>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center cursor-pointer hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-white">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                    <!-- Testimonial 1 -->
+                    <div class="glass-panel p-lg rounded-2xl reveal">
+                        <div class="flex items-center space-x-sm mb-md">
+                            <div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+                            <div>
+                                <h4 class="font-label-bold text-white">Alex Rivera</h4>
+                                <div class="flex text-secondary-container">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant italic">"The Smash Hit is actually life-changing.
+                            I've never had a burger with that much crust and flavor. Bunzee is the real deal."</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="glass-panel p-lg rounded-2xl reveal">
+                        <div class="flex items-center space-x-sm mb-md">
+                            <div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+                            <div>
+                                <h4 class="font-label-bold text-white">Sarah Jenkins</h4>
+                                <div class="flex text-secondary-container">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant italic">"Fastest delivery I've ever experienced.
+                            The fries were still crispy! The Classic Burn is my go-to every Friday night."</p>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="glass-panel p-lg rounded-2xl reveal">
+                        <div class="flex items-center space-x-sm mb-md">
+                            <div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+                            <div>
+                                <h4 class="font-label-bold text-white">Marcus Thorne</h4>
+                                <div class="flex text-secondary-container">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant italic">"Unapologetic flavors. The spicy mayo in
+                            the Crispy Inferno is perfectly balanced. Bunzee just rules the grill."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-xl bg-surface-container-low">
+            <div class="max-w-[1440px] mx-auto px-gutter">
+                <h2 class="font-headline-lg text-headline-lg text-white mb-xl text-center">Visual Fuel</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+                    <div class="h-64 rounded-2xl overflow-hidden bg-surface-variant reveal group">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Burger Gallery">
+                    </div>
+                    <div class="h-64 rounded-2xl overflow-hidden bg-surface-variant reveal group delay-100">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Burger Gallery">
+                    </div>
+                    <div class="h-64 rounded-2xl overflow-hidden bg-surface-variant reveal group delay-200">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Burger Gallery">
+                    </div>
+                    <div class="h-64 rounded-2xl overflow-hidden bg-surface-variant reveal group delay-300">
+                        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Burger Gallery">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="py-xl px-gutter relative" id="menu">
+            <div class="max-w-container-max mx-auto">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-end mb-xl border-b border-surface-variant pb-md">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-white mb-xs">The Lineup</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant">Premium builds for maximum
+                            satisfaction.</p>
+                    </div>
+                    <!-- Category Pills -->
+                    <div class="flex space-x-xs overflow-x-auto pb-xs mt-md md:mt-0 no-scrollbar w-full md:w-auto">
+                        <button
+                            class="category-btn active bg-secondary-container text-on-secondary-fixed font-label-bold px-md py-xs rounded-full whitespace-nowrap"
+                            data-filter="all">All
+                            Burgers</button>
+                        <button
+                            class="category-btn glass-panel text-white font-label-bold px-md py-xs rounded-full whitespace-nowrap hover:bg-white/10 transition-colors"
+                            data-filter="beef">Beef</button>
+                        <button
+                            class="category-btn glass-panel text-white font-label-bold px-md py-xs rounded-full whitespace-nowrap hover:bg-white/10 transition-colors"
+                            data-filter="chicken">Chicken</button>
+                        <button
+                            class="category-btn glass-panel text-white font-label-bold px-md py-xs rounded-full whitespace-nowrap hover:bg-white/10 transition-colors"
+                            data-filter="plant">Plant-Based</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg" id="menu-grid">
+                    <!-- Product Card 1 -->
+                    <div class="menu-card bg-surface-container-high rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+                        data-category="beef">
+                        <div
+                            class="h-64 bg-surface-variant relative p-md flex items-center justify-center overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent z-10">
+                            </div>
+                            <img alt="Burger 1"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 image-bleed-right"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4j3qbYiWSX5VZ5uIRkwWBkxtK9jNWbsKbl5i0xWg_ceC_Vc9es3QPRB_TiDVtLO9ngyfKOOkx269eC1MXtjptLvOb-0VD1EQuq4TA1MfGboSJ6Ei5-nHr-fyuj132MlU4yo18_VY1V_p-FbfDzw6xnOobS8fb6tT2DlHpzaBBoxuPfleK6uJL1iIdgJOVk71KqTsVcd3FvRjwaADsCFXZEdXqL7lwsoxj4TIuMr0sUNBhpmABqHtBkeeUNKytBaGVeJ-05niJALM" />
+                            <div
+                                class="absolute top-md right-md z-20 glass-panel px-sm py-xs rounded-full flex items-center space-x-xs">
+                                <span class="material-symbols-outlined text-secondary-container text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-bold text-white text-xs">4.9</span>
+                            </div>
+                        </div>
+                        <div class="p-lg relative z-20 -mt-8 bg-surface-container-high rounded-t-2xl">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h3 class="font-headline-md text-headline-md text-white">The Classic Burn</h3>
+                                <span class="font-headline-md text-headline-md text-primary-container">$12.99</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Double beef
+                                patty, signature scorch sauce, pepper jack, crispy onions on a toasted brioche.</p>
+                            <button
+                                class="add-to-cart-btn w-full bg-surface-variant text-white font-label-bold py-sm rounded-xl hover:bg-primary-container hover:text-white transition-colors flex items-center justify-center space-x-xs group/btn"
+                                data-id="burger-1" data-name="The Classic Burn" data-price="12.99">
+                                <span
+                                    class="material-symbols-outlined text-sm group-hover/btn:scale-110 transition-transform"
+                                    style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="menu-card bg-surface-container-high rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+                        data-category="chicken">
+                        <div
+                            class="h-64 bg-surface-variant relative p-md flex items-center justify-center overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent z-10">
+                            </div>
+                            <img alt="Burger 2"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 image-bleed-right"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoRQekwzsRceGRcol8yUiDGECsMhuNofpSM85ptTVsztzjhof_PYy68XfbE2_fPSaFXmpr9aejtWraR8d5vHZYtDWhHXJ3A1o3p4CHSGepeaGYyG7wvFN3JwHoqv4Ek5I8quRTDQdMSCES4_e6oS3l_WHySLu8rkr8IwLZDi8wK2SYUdY6Y98VrvTqx_CCHm5oK-rvlY3TsvrYZXFcyUqnvZUm5YDPWXzhsEElqLhiMysxvAtwCzxN6LqPDiTvuVJJUtNn8hW3jRc" />
+                            <div
+                                class="absolute top-md right-md z-20 glass-panel px-sm py-xs rounded-full flex items-center space-x-xs">
+                                <span class="material-symbols-outlined text-primary-container text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">whatshot</span>
+                                <span class="font-label-bold text-white text-xs">Spicy</span>
+                            </div>
+                        </div>
+                        <div class="p-lg relative z-20 -mt-8 bg-surface-container-high rounded-t-2xl">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h3 class="font-headline-md text-headline-md text-white">Crispy Inferno</h3>
+                                <span class="font-headline-md text-headline-md text-primary-container">$11.49</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Crispy
+                                chicken breast tossed in inferno dust, cooling slaw, pickles, spicy mayo.</p>
+                            <button
+                                class="add-to-cart-btn w-full bg-surface-variant text-white font-label-bold py-sm rounded-xl hover:bg-primary-container hover:text-white transition-colors flex items-center justify-center space-x-xs group/btn"
+                                data-id="burger-2" data-name="Crispy Inferno" data-price="11.49">
+                                <span
+                                    class="material-symbols-outlined text-sm group-hover/btn:scale-110 transition-transform"
+                                    style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="menu-card bg-surface-container-high rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+                        data-category="plant">
+                        <div
+                            class="h-64 bg-surface-variant relative p-md flex items-center justify-center overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent z-10">
+                            </div>
+                            <img alt="Burger 3"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 image-bleed-right"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDok1NKLTv-Q1A53bBeEReCD_rcXk0H0vOsJFGhzPGf5qLd4I4pTg7LhHZHlgl2k55_lgZHq4USqIWWjUDLlz1hN-mFtYuo8hETm6COwHuQYLBR5OPF2uBEa9SlKd11fEsMbkHq7S_-HPdLUM5MkSmamyxQIHbA7jM_6QooR-AGlux5mLTXPZIJCJFrQRvwJ5_ciRgkhJp8GyeSfPL0Juz72v56aTjevrhmX8iQOfPfgTReZzicMQIBL5hffZ61Da4FiPpUVvQtdCI" />
+                        </div>
+                        <div class="p-lg relative z-20 -mt-8 bg-surface-container-high rounded-t-2xl">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h3 class="font-headline-md text-headline-md text-white">The Smash Hit</h3>
+                                <span class="font-headline-md text-headline-md text-primary-container">$10.99</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Lacy-edge
+                                smash patty, double American cheese, dill pickles, secret sauce.</p>
+                            <button
+                                class="add-to-cart-btn w-full bg-surface-variant text-white font-label-bold py-sm rounded-xl hover:bg-primary-container hover:text-white transition-colors flex items-center justify-center space-x-xs group/btn"
+                                data-id="burger-3" data-name="The Smash Hit" data-price="10.99">
+                                <span
+                                    class="material-symbols-outlined text-sm group-hover/btn:scale-110 transition-transform"
+                                    style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-lg text-center">
+                    <button
+                        class="glass-panel text-white font-label-bold px-xl py-sm rounded-full hover:bg-white/10 transition-colors border-white/20">
+                        View Full Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-xl px-gutter bg-surface-container-low" id="faq">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-headline-lg text-headline-lg text-white mb-xl text-center">Burning Questions</h2>
+                <div class="space-y-md">
+                    <!-- FAQ 1 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden reveal">
+                        <button class="w-full p-lg flex justify-between items-center text-left faq-toggle">
+                            <span class="font-headline-md text-white">Do you offer gluten-free options?</span>
+                            <span
+                                class="material-symbols-outlined text-primary-container transition-transform">expand_more</span>
+                        </button>
+                        <div class="px-lg pb-lg text-on-surface-variant hidden faq-content">
+                            Yes! Any of our signature burgers can be served on a high-performance gluten-free bun or as
+                            a lettuce wrap. Just specify your preference at checkout.
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden reveal delay-100">
+                        <button class="w-full p-lg flex justify-between items-center text-left faq-toggle">
+                            <span class="font-headline-md text-white">How fast is the delivery?</span>
+                            <span
+                                class="material-symbols-outlined text-primary-container transition-transform">expand_more</span>
+                        </button>
+                        <div class="px-lg pb-lg text-on-surface-variant hidden faq-content">
+                            Our "High-Octane" logistics aim for under 30 minutes within the city limits. All orders are
+                            tracked in real-time so you know exactly when the heat is arriving.
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden reveal delay-200">
+                        <button class="w-full p-lg flex justify-between items-center text-left faq-toggle">
+                            <span class="font-headline-md text-white">What makes your beef "premium"?</span>
+                            <span
+                                class="material-symbols-outlined text-primary-container transition-transform">expand_more</span>
+                        </button>
+                        <div class="px-lg pb-lg text-on-surface-variant hidden faq-content">
+                            We use a proprietary blend of 100% grass-fed Angus beef, ground fresh every morning. No
+                            fillers, no preservatives—just pure, unadulterated flavor.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="py-xl px-gutter bg-background relative overflow-hidden">
+            <div class="max-w-container-max mx-auto glass-panel p-xl rounded-[2rem] text-center relative z-10">
+                <h2 class="font-display-lg text-headline-lg text-white mb-sm">Join The Pack</h2>
+                <p class="font-body-lg text-on-surface-variant mb-xl max-w-xl mx-auto">Get exclusive early access to new
+                    builds, secret menu items, and high-speed updates.</p>
+                <form class="flex flex-col md:flex-row max-w-md mx-auto gap-md">
+                    <input type="email" placeholder="Enter your email"
+                        class="flex-1 bg-white/5 border border-white/10 rounded-full px-lg py-sm text-white focus:outline-none focus:border-primary-container transition-colors">
+                    <button
+                        class="bg-primary-container text-white font-label-bold px-xl py-sm rounded-full btn-glow-primary transition-transform hover:scale-105">
+                        Ignite
+                    </button>
+                </form>
+            </div>
+            <!-- Ambient Glows -->
+            <div
+                class="absolute -top-1/2 -left-1/4 w-full h-full bg-primary-container/10 blur-[120px] rounded-full pointer-events-none">
+            </div>
+            <div
+                class="absolute -bottom-1/2 -right-1/4 w-full h-full bg-secondary-container/10 blur-[120px] rounded-full pointer-events-none">
+            </div>
+        </section>
+
+        <!-- Scroll to Top -->
+        <button id="scroll-top"
+            class="fixed bottom-32 right-gutter z-[60] w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white opacity-0 pointer-events-none transition-all duration-500 hover:bg-primary-container">
+            <span class="material-symbols-outlined">arrow_upward</span>
+        </button>
+
+        <!-- Footer -->
+        <footer id="contact"
+            class="w-full py-xl bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-surface-variant">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter max-w-container-max mx-auto">
+                <div class="md:col-span-1">
+                    <div class="font-display-lg text-headline-md text-primary mb-sm">Bunzee Hina</div>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md">High-Octane
+                        Flavors.<br />Unapologetically Bold.</p>
+                </div>
+                <div class="md:col-span-3 flex flex-wrap gap-x-lg gap-y-sm justify-start md:justify-end items-center">
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                        href="#">Privacy Policy</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                        href="#">Terms of Service</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                        href="#">Nutrition</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-white transition-colors hover:opacity-80 transition-opacity"
+                        href="#">Allergens</a>
+                </div>
+                <div
+                    class="md:col-span-4 mt-lg pt-md border-t border-surface-variant flex justify-between items-center">
+                    <p class="font-body-md text-body-md text-on-surface-variant">© 2024 Bunzee Hina. Premium High-Octane
+                        Flavors.</p>
+                    <div class="flex space-x-sm">
+                        <div
+                            class="w-10 h-10 rounded-full bg-surface-variant hover:bg-primary-container transition-colors flex items-center justify-center cursor-pointer">
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-surface-variant hover:bg-primary-container transition-colors flex items-center justify-center cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating Cart -->
+        <div class="fixed bottom-gutter right-gutter z-[60]">
+            <button
+                class="bg-primary-container text-white w-16 h-16 rounded-full flex items-center justify-center btn-glow-primary hover:scale-105 transition-transform shadow-[0_10px_30px_rgba(255,83,91,0.4)]">
+                <span class="material-symbols-outlined text-2xl"
+                    style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+                <span
+                    class="absolute -top-2 -right-2 bg-secondary-container text-on-secondary-fixed font-label-bold text-xs w-6 h-6 rounded-full flex items-center justify-center border-2 border-background">3</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
